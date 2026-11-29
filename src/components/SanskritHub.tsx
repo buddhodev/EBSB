@@ -13,7 +13,8 @@ import {
   Heart,
   ChevronRight,
   Shield,
-  HelpCircle
+  HelpCircle,
+  ExternalLink
 } from 'lucide-react';
 
 interface SanskritPhrase {
@@ -579,8 +580,30 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#f0f5fa] border border-[#d6e4f2] text-[#163c6b] text-xs font-bold">
-                🏛️ Located at Academic Block, IIT Indore Simrol Campus
+              <div className="space-y-3">
+                <div className="p-4 rounded-xl bg-[#f0f5fa] border border-[#d6e4f2] text-[#163c6b] text-xs font-bold">
+                  🏛️ Located at Academic Block, IIT Indore Simrol Campus
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href="https://iksindia.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#163c6b] hover:bg-[#102847] text-white text-xs font-bold transition-colors shadow-xs"
+                  >
+                    <span>Visit IKS India Portal (iksindia.org)</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="https://cisks.iiti.ac.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#fff2e6] hover:bg-[#f26522] text-[#b83d0d] hover:text-white border border-[#fed7ba] text-xs font-bold transition-colors"
+                  >
+                    <span>IIT Indore CISKS (cisks.iiti.ac.in)</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
 

@@ -158,6 +158,28 @@ export const Footer: React.FC = () => {
                   <ExternalLink className="w-3 h-3 text-slate-400" />
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://iksindia.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#ff9933] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>IKSIndia.org (Indian Knowledge Systems)</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://cisks.iiti.ac.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#ff9933] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>IIT Indore IKS Center (CISKS)</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </li>
             </ul>
           </div>
         </div>
