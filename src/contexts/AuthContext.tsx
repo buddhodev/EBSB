@@ -13,7 +13,14 @@ import {
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
-import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../firebase';
+import {
+  auth,
+  db,
+  googleProvider,
+  handleFirestoreError,
+  isFirebaseConfigured,
+  OperationType,
+} from '../firebase';
 
 export type PreferredCellOption =
   | 'Youth Delegation Hosting'
@@ -85,6 +92,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const profileSyncedUidRef = useRef<string | null>(null);
 
   const ensureUserProfile = useCallback(async (currentUser: User) => {
+    if (!db) {
+      return;
+    }
     if (!currentUser.email) {
       throw new Error('Your Google account must have a verified email address.');
     }
@@ -130,6 +140,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !auth) {
+      setUser(null);
+      setAuthReady(true);
+      setUserProfileReady(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
@@ -154,7 +171,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [ensureUserProfile]);
 
   useEffect(() => {
-    if (!authReady || !user || !userProfileReady) {
+    if (!isFirebaseConfigured || !db || !authReady || !user || !userProfileReady) {
       return;
     }
 
@@ -222,6 +239,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [authReady, user, userProfileReady]);
 
   const signInWithGoogle = useCallback(async (): Promise<User | null> => {
+    if (!isFirebaseConfigured || !auth || !googleProvider) {
+      setAuthError(
+        'Google Sign-In is not configured on this deployment yet. Add the VITE_FIREBASE_* environment variables in Vercel Project Settings and redeploy.'
+      );
+      return null;
+    }
+
     setSigningIn(true);
     setAuthError(null);
     try {
@@ -237,6 +261,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setAuthError(null);
       } else if (code === 'auth/popup-blocked') {
         setAuthError('Sign-in popup was blocked by your browser. Please allow popups and try again.');
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError('This domain is not authorized in Firebase Auth. Add it under Firebase Console → Authentication → Settings → Authorized domains.');
       } else {
         setAuthError('Google sign-in could not be completed. Please try again.');
       }
@@ -248,11 +274,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signOutUser = useCallback(async () => {
     setAuthError(null);
+    if (!auth) {
+      return;
+    }
     await signOut(auth);
   }, []);
 
   const submitVolunteerApplication = useCallback(
     async (input: VolunteerApplicationInput) => {
+      if (!isFirebaseConfigured || !auth || !db) {
+        throw new Error(
+          'Volunteer database is not configured on this deployment yet. Add VITE_FIREBASE_* environment variables in Vercel Project Settings.'
+        );
+      }
       const currentUser = auth.currentUser;
       if (!currentUser) {
         throw new Error('Please sign in with Google before submitting your volunteer application.');
@@ -304,6 +338,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const recordQuizAttempt = useCallback(
     async (input: QuizAttemptInput) => {
+      if (!isFirebaseConfigured || !auth || !db) {
+        return;
+      }
       const currentUser = auth.currentUser;
       if (!currentUser) {
         throw new Error('Please sign in with Google to save your quiz score.');
