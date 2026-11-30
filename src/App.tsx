@@ -10,6 +10,7 @@ import { GallerySection } from './components/GallerySection';
 import { TeamContactSection } from './components/TeamContactSection';
 import { CulturalMapSection } from './components/CulturalMapSection';
 import { SanskritHub } from './components/SanskritHub';
+import { IksSection } from './components/IksSection';
 import { Footer } from './components/Footer';
 import { AiCulturalGuideModal } from './components/AiCulturalGuideModal';
 import { QuickActionsMenu } from './components/QuickActionsMenu';
@@ -243,6 +244,19 @@ export default function App() {
               }}
             />
             <SanskritHub onOpenAiModal={handleOpenAiModal} />
+          </div>
+        )}
+
+        {activeSection === 'iks' && (
+          <div>
+            <PageHeaderBreadcrumb
+              pageTitle={t.breadcrumb.pageTitles.iks}
+              onGoHome={() => {
+                setActiveSection('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+            <IksSection onOpenAiModal={handleOpenAiModal} />
           </div>
         )}
 

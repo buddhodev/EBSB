@@ -39,6 +39,7 @@ export interface SiteTranslations {
     events: string;
     bhashaSangam: string;
     sanskritHub: string;
+    iks: string;
     gallery: string;
     teamContact: string;
     aiGuideBtn: string;
@@ -177,6 +178,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       events: 'Events & Exchange',
       bhashaSangam: 'Bhasha Sangam',
       sanskritHub: 'Sanskrit Hub',
+      iks: 'IKS',
       gallery: 'Gallery',
       teamContact: 'Team & Contact',
       aiGuideBtn: 'AI Cultural Guide',
@@ -266,6 +268,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'Classical Heritage',
           highlights: ['Shlokas & Audio', 'Everyday Phrases', 'IKS Research at IITI'],
         },
+        iks: {
+          title: 'Indian Knowledge Systems (IKS)',
+          subtitle: 'Standard Portals, Classical Texts & Scholarly Journals',
+          description:
+            'Browse curated national IKS portals (iksindia.org, IIT Indore CISKS), classical Sanskrit & Indic text archives (GRETIL, NAMAMI), and peer-reviewed history-of-science journals.',
+          badge: 'IKS Repository',
+          highlights: ['MoE & CISKS Portals', 'Classical Treatises', 'Scholarly Journals'],
+        },
         gallery: {
           title: 'Media Gallery & Stories',
           subtitle: 'Youth Experiences & Visual Memories',
@@ -306,6 +316,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         events: 'Youth Exchange & Events Calendar',
         'bhasha-sangam': 'Bhasha Sangam Language Hub',
         'sanskrit-hub': 'Sanskrit Language & Heritage Hub',
+        iks: 'Indian Knowledge Systems (IKS)',
         gallery: 'Media Gallery & Student Stories',
         'team-contact': 'EBSB Committee & Contact Desk',
       },
@@ -396,6 +407,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       events: 'कार्यक्रम एवं आदान-प्रदान',
       bhashaSangam: 'भाषा संगम',
       sanskritHub: 'संस्कृत केंद्र',
+      iks: 'IKS (भारतीय ज्ञान)',
       gallery: 'दीर्घा',
       teamContact: 'समिति एवं संपर्क',
       aiGuideBtn: 'एआई सांस्कृतिक मार्गदर्शक',
@@ -485,6 +497,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'शास्त्रीय विरासत',
           highlights: ['श्लोक एवं ऑडियो', 'दैनिक वाक्यांश', 'आईआईटी इंदौर IKS शोध'],
         },
+        iks: {
+          title: 'भारतीय ज्ञान परंपरा (IKS)',
+          subtitle: 'मानक संसाधन, प्राचीन ग्रंथ एवं शोध पत्रिकाएँ',
+          description:
+            'राष्ट्रीय IKS पोर्टल (iksindia.org, आईआईटी इंदौर CISKS), प्राचीन पांडुलिपि संग्रह (GRETIL, NAMAMI) तथा विज्ञान इतिहास की शोध पत्रिकाओं का अन्वेषण करें।',
+          badge: 'IKS संसाधन केंद्र',
+          highlights: ['शिक्षा मंत्रालय एवं CISKS', 'प्रमुख प्राचीन ग्रंथ', 'शोध पत्रिकाएँ एवं लेख'],
+        },
         gallery: {
           title: 'मीडिया दीर्घा एवं अनुभव',
           subtitle: 'युवा अनुभव एवं सांस्कृतिक स्मृतियाँ',
@@ -525,6 +545,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         events: 'युवा आदान-प्रदान एवं कार्यक्रम कैलेंडर',
         'bhasha-sangam': 'भाषा संगम भाषा केंद्र',
         'sanskrit-hub': 'संस्कृत भाषा एवं विरासत केंद्र',
+        iks: 'भारतीय ज्ञान परंपरा (IKS)',
         gallery: 'मीडिया दीर्घा एवं छात्र अनुभव',
         'team-contact': 'EBSB समिति एवं संपर्क डेस्क',
       },
@@ -615,6 +636,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       events: 'থৌরম অমসুং এক্সচেঞ্জ',
       bhashaSangam: 'ভাষা সঙ্গম',
       sanskritHub: 'সংস্কৃত হব',
+      iks: 'IKS',
       gallery: 'গ্যালরি',
       teamContact: 'কমিটি অমসুং পাউ ফাওনবা',
       aiGuideBtn: 'এআই কলচরেল গাইদ',
@@ -704,6 +726,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'ক্লাসিকেল হেরিতেজ',
           highlights: ['শ্লোক অমসুং ওদিও', 'নুমিৎ খুদিংগী ৱাহৈ', 'আইআইটি ইন্দোর IKS'],
         },
+        iks: {
+          title: 'ইন্দিয়ন নোলেজ সিস্তেমস (IKS)',
+          subtitle: 'মরুওইবা পোর্তেল, অরিবা লাইরিক অমসুং থিজিন-হুমজিন ৱারেংশিং',
+          description:
+            'নেসনেল IKS পোর্তেল (iksindia.org, আইআইটি ইন্দোর CISKS), ক্লাসিকেল তেক্সত আর্কাইব (GRETIL, NAMAMI) অমসুং সাইন্সকী পুৱারীগী স্কোলারলি জর্নেলশিং য়েংবিয়ু।',
+          badge: 'IKS রিসোর্স',
+          highlights: ['MoE অমসুং CISKS পোর্তেল', 'অরিবা লাইরিকশিং', 'স্কোলারলি জর্নেলশিং'],
+        },
         gallery: {
           title: 'মিদিয়া গ্যালরি অমসুং ৱারীশিং',
           subtitle: 'মহৈরোয়শিংগী নিংশিংবা অমসুং ফোতোশিং',
@@ -744,6 +774,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         events: 'যুবা এক্সচেঞ্জ অমসুং থৌরম কেলেন্দর',
         'bhasha-sangam': 'ভাষা সঙ্গম লোন হব',
         'sanskrit-hub': 'সংস্কৃত লোন অমসুং হেরিতেজ হব',
+        iks: 'ইন্দিয়ন নোলেজ সিস্তেমস (IKS)',
         gallery: 'মিদিয়া গ্যালরি অমসুং মহৈরোয়গী ৱারী',
         'team-contact': 'EBSB কমিটি অমসুং পাউ ফাওনবা দেস্ক',
       },
@@ -834,6 +865,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       events: 'कार्यक्रमाः एवं विनिमयः',
       bhashaSangam: 'भाषासङ्गमः',
       sanskritHub: 'संस्कृतकेन्द्रम्',
+      iks: 'भारतीयज्ञानम् (IKS)',
       gallery: 'चित्रवीथी',
       teamContact: 'समितिः एवं सम्पर्कः',
       aiGuideBtn: 'एआई सांस्कृतिकमार्गदर्शकः',
@@ -923,6 +955,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'शास्त्रीयविरासतः',
           highlights: ['श्लोकाः ध्वनिश्च', 'दैनिकवाक्यानि', 'आईआईटी इन्दौर IKS शोधः'],
         },
+        iks: {
+          title: 'भारतीयज्ञानपरम्परा (IKS)',
+          subtitle: 'मानकसंसाधनानि, प्राचीनग्रन्थाः शोधपत्राणि च',
+          description:
+            'राष्ट्रिय-IKS-पोर्टल् (iksindia.org, आईआईटी इन्दौर CISKS), प्राचीनपाण्डुलिपिसङ्ग्रहान् (GRETIL, NAMAMI) तथा विज्ञान-इतिहासस्य शोधपत्रिकाः पश्यत।',
+          badge: 'IKS संसाधनकेन्द्रम्',
+          highlights: ['शिक्षामन्त्रालयः CISKS च', 'प्रमुखप्राचीनग्रन्थाः', 'शोधपत्रिकाः लेखाश्च'],
+        },
         gallery: {
           title: 'चित्रवीथी अनुभवाश्च',
           subtitle: 'युवानुभवाः सांस्कृतिकस्मृतयश्च',
@@ -963,6 +1003,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         events: 'युवाविनिमयः कार्यक्रमपञ्चाङ्गं च',
         'bhasha-sangam': 'भाषासङ्गमभाषाकेन्द्रम्',
         'sanskrit-hub': 'संस्कृतभाषा एवं विरासतकेंद्रम्',
+        iks: 'भारतीयज्ञानपरम्परा (IKS)',
         gallery: 'चित्रवीथी छात्रानुभवाश्च',
         'team-contact': 'EBSB समितिः सम्पर्कपटलं च',
       },

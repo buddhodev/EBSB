@@ -36,6 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'events', label: t.nav.events },
     { id: 'bhasha-sangam', label: t.nav.bhashaSangam },
     { id: 'sanskrit-hub', label: t.nav.sanskritHub },
+    { id: 'iks', label: t.nav.iks },
     { id: 'gallery', label: t.nav.gallery },
     { id: 'team-contact', label: t.nav.teamContact },
   ];
@@ -240,14 +241,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`px-2.5 xl:px-3 py-1.5 rounded-md text-xs xl:text-sm font-semibold transition-all whitespace-nowrap ${
+                className={`px-2 xl:px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all whitespace-nowrap ${
                   isActive
                     ? accessibility.highContrast
                       ? 'bg-yellow-400 text-black font-bold'

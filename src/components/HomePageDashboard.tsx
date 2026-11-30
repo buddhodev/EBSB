@@ -14,6 +14,7 @@ import {
   ArrowRight,
   Shield,
   CheckCircle2,
+  Library,
 } from 'lucide-react';
 
 interface HomePageDashboardProps {
@@ -36,6 +37,7 @@ export const HomePageDashboard: React.FC<HomePageDashboardProps> = ({
     { id: 'events', icon: Calendar, color: 'from-[#138808] to-[#163c6b]' },
     { id: 'bhasha-sangam', icon: Languages, color: 'from-[#1e4d87] to-[#102847]' },
     { id: 'sanskrit-hub', icon: BookOpen, color: 'from-[#f26522] to-[#b83d0d]' },
+    { id: 'iks', icon: Library, color: 'from-[#163c6b] to-[#f26522]' },
     { id: 'gallery', icon: Globe, color: 'from-[#163c6b] to-[#138808]' },
     { id: 'team-contact', icon: Users, color: 'from-[#f26522] to-[#163c6b]' },
   ];
