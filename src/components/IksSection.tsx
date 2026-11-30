@@ -71,6 +71,18 @@ const IKS_RESOURCES: IksResourceItem[] = [
     featured: true,
   },
   {
+    id: 'res-iiti-library',
+    category: 'resources',
+    title: 'Learning Resource Centre (Library), IIT Indore',
+    organization: 'Indian Institute of Technology Indore (library.iiti.ac.in)',
+    description:
+      'Official IIT Indore central library portal offering campus catalog search, scholarly e-journals, reference databases, institutional repository, and IKS & humanities reading collections.',
+    url: 'https://library.iiti.ac.in/',
+    linkLabel: 'Visit IIT Indore Library',
+    tags: ['IIT Indore', 'LRC Library', 'Academic Catalog'],
+    featured: true,
+  },
+  {
     id: 'res-tkdl',
     category: 'resources',
     title: 'Traditional Knowledge Digital Library (TKDL)',
@@ -165,12 +177,56 @@ const IKS_RESOURCES: IksResourceItem[] = [
     id: 'txt-ashtadhyayi',
     category: 'texts',
     title: 'Ashtadhyayi Digital Reference & Grammatical Suite',
-    organization: 'Paninian Grammar Open Portal',
+    organization: 'Paninian Grammar Open Portal (ashtadhyayi.com)',
     description:
       'Interactive digital concordance of Maharishi Panini’s Ashtadhyayi (~4,000 sutras), Dhatupatha, and classical commentaries—foundational to formal language theory and computational linguistics.',
     url: 'https://ashtadhyayi.com/',
     linkLabel: 'Study Ashtadhyayi',
     tags: ['Panini', 'Linguistics', 'Formal Systems'],
+  },
+  {
+    id: 'txt-dli',
+    category: 'texts',
+    title: 'Digital Library of India (DLI) — Rare Indic Books Collection',
+    organization: 'Digital Library of India Archive (Internet Archive & NDLI)',
+    description:
+      'Massive digitized collection of out-of-copyright Indian books, rare Sanskrit treatises, regional classics, and historical scholarly editions preserved from libraries across India.',
+    url: 'https://archive.org/details/digitallibraryindia',
+    linkLabel: 'Browse Digital Library of India',
+    tags: ['DLI Archive', 'Rare Indic Books', 'Open Access'],
+  },
+  {
+    id: 'txt-vedantatattvam',
+    category: 'texts',
+    title: 'Vedānta-tattvaṁ — Classical Vedānta Philosophy & Bhashya Canon',
+    organization: 'Vedānta-tattvaṁ Digital Research Portal (vedantatattvam.com)',
+    description:
+      'Specialized Sanskrit text reader (Granthasāraṇī) and multi-school Vedānta archive covering Advaita, Viśiṣṭādvaita, Dvaita, and foundational commentaries on the Brahmasūtras and Upaniṣads.',
+    url: 'https://vedantatattvam.com/',
+    linkLabel: 'Visit vedantatattvam.com',
+    tags: ['Vedanta', 'Brahmasutras', 'Bhashya Analysis'],
+  },
+  {
+    id: 'txt-rasasarani',
+    category: 'texts',
+    title: 'Rasa-saraṇiḥ — Sanskrit Poetics (Kāvyaśāstra) & Aesthetics',
+    organization: 'Rasa-saraṇiḥ Digital Repository (rasasarani.in)',
+    description:
+      'Curated repository for Sanskrit literary criticism, aesthetics (Rasavidyā), figures of speech (Alaṅkāra), dramaturgy, and treatises on classical Indian music and performing arts.',
+    url: 'https://rasasarani.in/',
+    linkLabel: 'Visit rasasarani.in',
+    tags: ['Kavyashastra', 'Rasa & Aesthetics', 'Alankara'],
+  },
+  {
+    id: 'txt-tarkavidya',
+    category: 'texts',
+    title: 'Tarka-Vidyā — Nyāya & Vaiśeṣika Logic and Epistemology',
+    organization: 'Tarka-Vidyā Scholarly Archive (tarkavidya.com)',
+    description:
+      'Digital research platform dedicated to classical Indian logic (Tarka-śāstra), Nyāya epistemology, and Vaiśeṣika realism rooted in the traditions of Gautama and Kaṇāda.',
+    url: 'https://tarkavidya.com/',
+    linkLabel: 'Visit tarkavidya.com',
+    tags: ['Nyaya', 'Vaisheshika', 'Indian Logic'],
   },
 
   // Scholarly Articles, Peer-Reviewed Journals & Dissertations
@@ -436,6 +492,16 @@ export const IksSection: React.FC<IksSectionProps> = ({ onOpenAiModal }) => {
                 >
                   <GraduationCap className="w-4 h-4 text-[#ff9933]" />
                   <span>IIT Indore CISKS</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://library.iiti.ac.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs font-extrabold transition-colors"
+                >
+                  <BookOpen className="w-4 h-4 text-[#ff9933]" />
+                  <span>IIT Indore Library</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>

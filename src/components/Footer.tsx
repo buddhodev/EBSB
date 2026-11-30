@@ -180,6 +180,17 @@ export const Footer: React.FC = () => {
                   <ExternalLink className="w-3 h-3 text-slate-400" />
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://library.iiti.ac.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#ff9933] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>IIT Indore Library (LRC)</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </li>
             </ul>
           </div>
         </div>
