@@ -210,7 +210,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         "Indore (Madhya Pradesh) — India's Cleanest City under Swachh Survekshan",
         'IIT Indore EBSB Science & Educational Outreach Interaction',
         'Bhil Painting — Indigenous Tribal Art Heritage of Madhya Pradesh',
-        'IIT Indore EBSB Outreach at Baigaon Village Hospital & School (Free Press Indore)',
+        'Bhasha Sangam — Celebrating the Rich Linguistic Heritage & Scripts of India',
       ],
     },
     home: {
@@ -439,7 +439,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'इंदौर (मध्य प्रदेश) — स्वच्छ सर्वेक्षण के अंतर्गत भारत का सबसे स्वच्छ शहर',
         'आईआईटी इंदौर EBSB विज्ञान एवं शैक्षिक आउटरीच संवाद',
         'भील चित्रकला — मध्य प्रदेश की पारंपरिक जनजातीय कला विरासत',
-        'बैगाँव ग्राम अस्पताल एवं विद्यालय में आईआईटी इंदौर EBSB स्वच्छता अभियान',
+        'भाषा संगम — भारत की समृद्ध भाषाई विरासत एवं विविध लिपियों का उत्सव',
       ],
     },
     home: {
@@ -668,7 +668,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'ইন্দোর (মধ্য প্রদেশ) — স্বচ্ছ সর্বেক্ষণগী মখাদা ভারতকী খ্বাইদগী লুবা শহর',
         'আইআইটি ইন্দোর EBSB সাইন্স অমসুং মহৈ-মশিংগী আউতরিচ থৌরম',
         'ভীল পেন্তিং — মধ্য প্রদেশকী ত্রাইবেল আর্ট হেরিতেজ',
-        'বৈগাঁও খুঙ্গংগী হোস্পিতাল অমসুং স্কুলদা আইআইটি ইন্দোর EBSB টিমগী স্বচ্ছতা থৌরম',
+        'ভাষা সঙ্গম — ভারতকী তোঙান-তোঙানবা লোন অমসুং ময়েকশিংগী চাউথোকচনিঙাই ওইবা হেরিতেজ',
       ],
     },
     home: {
@@ -897,7 +897,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'इन्दौरनगरम् (मध्यप्रदेशः) — स्वच्छसर्वेक्षणे भारतस्य स्वच्छतमं नगरम्',
         'आईआईटी इन्दौर EBSB विज्ञानशैक्षिकप्रसारसंवादः',
         'भीलचित्रकला — मध्यप्रदेशस्य पारम्परिकजनजातीयकलाविरासतः',
-        'बैगाँवग्रामचिकित्सालये विद्यालये च आईआईटी इन्दौर EBSB स्वच्छताभियानम्',
+        'भाषासङ्गमः — भारतस्य समृद्धभाषावैविध्यस्य विविधलिपीनां च उत्सवः',
       ],
     },
     home: {

@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import indianLanguagesBanner from '../assets/images/indian_languages_banner_1796107377153.jpg';
 
 interface HeroProps {
   onNavigate: (sectionId: string) => void;
@@ -78,9 +79,9 @@ const HERO_SLIDES: HeroSlide[] = [
     fit: 'contain',
   },
   {
-    src: '/assets/aistudio/image_d2b9ff52.png',
-    alt: 'Free Press Indore article on IIT Indore EBSB team visiting Baigaon village hospital and school',
-    caption: 'IIT Indore EBSB Outreach at Baigaon Village Hospital & School (Free Press Indore)',
+    src: indianLanguagesBanner,
+    alt: 'Bhasha Sangam — Linguistic diversity of India featuring classical and regional Indian scripts around the map of India',
+    caption: 'Bhasha Sangam — Celebrating the Rich Linguistic Heritage & Scripts of India',
     fit: 'contain',
   },
 ];
@@ -154,6 +155,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenAiModal }) => {
                   src={slide.src}
                   alt=""
                   aria-hidden="true"
+                  referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-35"
                 />
                 <div className="absolute inset-0 bg-[#0c1f38]/45" />
@@ -162,6 +164,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenAiModal }) => {
                 <img
                   src={slide.src}
                   alt={slide.alt}
+                  referrerPolicy="no-referrer"
                   className={`relative z-10 w-full h-full ${
                     slide.fit === 'cover' ? 'object-cover' : 'object-contain'
                   }`}
