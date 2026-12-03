@@ -25,7 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenVolunteerModal,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, authReady, signingIn, signInWithGoogle, signOutUser } = useAuth();
+  const { user, isFirebaseConfigured, authReady, signingIn, signInWithGoogle, signOutUser } = useAuth();
   const { language, setLanguage, t } = useLanguage();
 
   const navItems = [
@@ -37,6 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'bhasha-sangam', label: t.nav.bhashaSangam },
     { id: 'sanskrit-hub', label: t.nav.sanskritHub },
     { id: 'iks', label: t.nav.iks },
+    { id: 'vijnana-kosa', label: t.nav.vijnanaKosa },
     { id: 'gallery', label: t.nav.gallery },
     { id: 'team-contact', label: t.nav.teamContact },
   ];
@@ -149,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Account Sign-In / Profile Chip */}
-          {authReady && (
+          {isFirebaseConfigured && authReady && (
             user ? (
               <div className="flex items-center gap-1.5 bg-white/15 pl-1.5 pr-2 py-0.5 rounded-full border border-white/25">
                 {user.photoURL ? (
@@ -241,18 +242,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
+            const isVijnanaKosa = item.id === 'vijnana-kosa';
             return (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`px-2 xl:px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all whitespace-nowrap ${
+                title={isVijnanaKosa ? 'Bhāratīya-Vijñāna-Kośa — IKS Science & Technology Texts' : item.label}
+                className={`px-1.5 xl:px-2 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold transition-all whitespace-nowrap ${
                   isActive
                     ? accessibility.highContrast
                       ? 'bg-yellow-400 text-black font-bold'
                       : 'bg-[#f26522] text-white shadow-sm'
+                    : isVijnanaKosa
+                    ? 'text-[#b83d0d] bg-[#fff2e6]/80 hover:bg-[#f26522] hover:text-white border border-[#fed7ba]'
                     : 'text-slate-700 hover:text-[#f26522] hover:bg-orange-50'
                 }`}
               >
@@ -394,7 +399,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{t.nav.registerVolunteerMobile}</span>
             </button>
 
-            {authReady && (
+            {isFirebaseConfigured && authReady && (
               user ? (
                 <button
                   type="button"

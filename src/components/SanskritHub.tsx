@@ -14,8 +14,20 @@ import {
   ChevronRight,
   Shield,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  Square,
+  Loader2,
+  Upload,
+  Trash2,
+  Mic,
 } from 'lucide-react';
+import {
+  playDialectAudio,
+  stopDialectAudio,
+  saveCustomRecording,
+  deleteCustomRecording,
+  listCustomRecordingKeys,
+} from '../utils/dialectAudio';
 
 interface SanskritPhrase {
   id: string;
@@ -175,7 +187,10 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
   const [activeTab, setActiveTab] = useState<'bhasha' | 'shlokas' | 'iks' | 'quiz'>('bhasha');
   const [searchPhrase, setSearchPhrase] = useState('');
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const [loadingAudioId, setLoadingAudioId] = useState<string | null>(null);
+  const [customClips, setCustomClips] = useState<Set<string>>(new Set());
+  const [uploadTargetKey, setUploadTargetKey] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Quiz state
   const [quizIndex, setQuizIndex] = useState(0);
@@ -183,23 +198,12 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
   const [score, setScore] = useState(0);
   const [quizFinished, setQuizFinished] = useState(false);
 
-  // Load voices reliably across browsers and stop audio on unmount
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-
-    const loadVoices = () => {
-      const list = window.speechSynthesis.getVoices();
-      if (list.length > 0) {
-        voicesRef.current = list;
-      }
-    };
-
-    loadVoices();
-    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
-
+    listCustomRecordingKeys().then((keys) => {
+      setCustomClips(new Set(keys));
+    });
     return () => {
-      window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
-      window.speechSynthesis.cancel();
+      stopDialectAudio();
     };
   }, []);
 
@@ -211,90 +215,79 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
       p.hindi.toLowerCase().includes(searchPhrase.toLowerCase())
   );
 
-  // Convert scholarly IAST diacritics to clear phonetic ASCII for non-Devanagari TTS engines
-  const toPhoneticFallback = (transliteration: string): string => {
-    return transliteration
-      .replace(/ā/gi, 'aa')
-      .replace(/ī/gi, 'ee')
-      .replace(/ū/gi, 'oo')
-      .replace(/[ṁṃ]/gi, 'm')
-      .replace(/ḥ/gi, 'h')
-      .replace(/[śṣ]/gi, 'sh')
-      .replace(/[ñṇṅ]/gi, 'n')
-      .replace(/ṭ/gi, 't')
-      .replace(/ḍ/gi, 'd')
-      .replace(/ṛ/gi, 'ri')
-      .replace(/\|+/g, ', ')
+  const triggerUploadForClip = (clipKey: string) => {
+    setUploadTargetKey(clipKey);
+    fileInputRef.current?.click();
+  };
+
+  const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !uploadTargetKey) return;
+    try {
+      await saveCustomRecording(uploadTargetKey, file);
+      setCustomClips((prev) => new Set(prev).add(uploadTargetKey));
+    } catch (err) {
+      console.error('Could not save Sanskrit recording:', err);
+    } finally {
+      setUploadTargetKey(null);
+    }
+  };
+
+  const handleRemoveCustomClip = async (clipKey: string) => {
+    try {
+      await deleteCustomRecording(clipKey);
+      setCustomClips((prev) => {
+        const next = new Set(prev);
+        next.delete(clipKey);
+        return next;
+      });
+    } catch (err) {
+      console.error('Could not remove Sanskrit recording:', err);
+    }
+  };
+
+  const handleSpeak = async (
+    sanskritText: string,
+    transliteration: string,
+    id: string,
+    mode: 'sanskrit' | 'sanskrit-shloka' = 'sanskrit'
+  ) => {
+    const clipKey = `sanskrit-${id}`;
+    if (playingId === id || loadingAudioId === id) {
+      stopDialectAudio();
+      setPlayingId(null);
+      setLoadingAudioId(null);
+      return;
+    }
+
+    setLoadingAudioId(id);
+    setPlayingId(null);
+
+    const cleanedDevanagari = sanskritText
+      .replace(/\//g, ', ')
       .replace(/\.\.\./g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-  };
 
-  const handleSpeak = (sanskritText: string, transliteration: string, id: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-
-    // Clicking the currently playing item stops playback
-    if (playingId === id) {
-      window.speechSynthesis.cancel();
-      setPlayingId(null);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    setPlayingId(id);
-
-    const voices = voicesRef.current.length > 0 ? voicesRef.current : window.speechSynthesis.getVoices();
-    const devanagariVoice =
-      voices.find((v) => /^sa(-|$)/i.test(v.lang)) ||
-      voices.find((v) => /^hi(-|$)/i.test(v.lang)) ||
-      voices.find((v) => /^mr(-|$)/i.test(v.lang));
-    const indianEnglishVoice =
-      voices.find((v) => /^en-IN/i.test(v.lang)) ||
-      voices.find((v) => /^en(-|$)/i.test(v.lang));
-
-    // Split on "/" so each Sanskrit variant is spoken cleanly in sequence without saying "or"
-    const sourceSegments = devanagariVoice
-      ? sanskritText
-          .split('/')
-          .map((seg) =>
-            seg
-              .replace(/[।॥]/g, ', ')
-              .replace(/\.\.\./g, ' ')
-              .replace(/\s+/g, ' ')
-              .trim()
-          )
-          .filter(Boolean)
-      : transliteration
-          .split('/')
-          .map((seg) => toPhoneticFallback(seg))
-          .filter(Boolean);
-
-    if (sourceSegments.length === 0) {
-      setPlayingId(null);
-      return;
-    }
-
-    sourceSegments.forEach((segment, index) => {
-      const utterance = new SpeechSynthesisUtterance(segment);
-      utterance.rate = 0.85;
-      utterance.pitch = 1.0;
-
-      if (devanagariVoice) {
-        utterance.voice = devanagariVoice;
-        utterance.lang = devanagariVoice.lang;
-      } else {
-        if (indianEnglishVoice) {
-          utterance.voice = indianEnglishVoice;
-        }
-        utterance.lang = indianEnglishVoice?.lang || 'en-IN';
-      }
-
-      if (index === sourceSegments.length - 1) {
-        utterance.onend = () => setPlayingId(null);
-      }
-      utterance.onerror = () => setPlayingId(null);
-
-      window.speechSynthesis.speak(utterance);
+    await playDialectAudio({
+      clipKey,
+      staticAudioPath: `/audio/sanskrit/${id}.mp3`,
+      text: cleanedDevanagari,
+      fallbackText: transliteration,
+      dialect: mode,
+      onStart: () => {
+        setLoadingAudioId(null);
+        setPlayingId(id);
+      },
+      onEnd: () => {
+        setLoadingAudioId(null);
+        setPlayingId(null);
+      },
+      onError: () => {
+        setLoadingAudioId(null);
+        setPlayingId(null);
+      },
     });
   };
 
@@ -324,6 +317,14 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
 
   return (
     <section className="py-12 sm:py-20 text-slate-900 relative">
+      {/* Hidden File Input for Native Sanskrit / Shloka Audio Uploads */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="audio/*"
+        onChange={(e) => void handleFileSelected(e)}
+        className="hidden"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Sanskrit Hero Banner */}
@@ -444,20 +445,54 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <span lang="sa" className="text-2xl font-bold text-[#163c6b] font-serif leading-snug">
-                        {phrase.sanskrit}
-                      </span>
-                      <button
-                        onClick={() => handleSpeak(phrase.sanskrit, phrase.transliteration, phrase.id)}
-                        className={`p-2.5 rounded-full transition-colors ${
-                          playingId === phrase.id
-                            ? 'bg-[#f26522] text-white animate-bounce'
-                            : 'bg-[#fff2e6] text-[#b83d0d] hover:bg-[#f26522] hover:text-white'
-                        }`}
-                        title="Listen to Sanskrit audio pronunciation"
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
+                      <div>
+                        <span lang="sa" className="text-2xl font-bold text-[#163c6b] font-serif leading-snug block">
+                          {phrase.sanskrit}
+                        </span>
+                        {customClips.has(`sanskrit-${phrase.id}`) && (
+                          <span className="inline-block mt-1 text-[10px] font-bold text-[#138808] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                            Native Recording Active
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {customClips.has(`sanskrit-${phrase.id}`) && (
+                          <button
+                            type="button"
+                            onClick={() => void handleRemoveCustomClip(`sanskrit-${phrase.id}`)}
+                            className="p-2 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white border border-rose-200 transition-colors"
+                            title="Remove custom recording"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => triggerUploadForClip(`sanskrit-${phrase.id}`)}
+                          className="p-2 rounded-full bg-slate-50 text-slate-500 hover:text-[#f26522] border border-slate-200 hover:border-[#f26522] transition-colors"
+                          title="Upload authentic Sanskrit recording (MP3/WAV)"
+                        >
+                          <Upload className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleSpeak(phrase.sanskrit, phrase.transliteration, phrase.id, 'sanskrit')}
+                          className={`p-2.5 rounded-full transition-colors ${
+                            playingId === phrase.id
+                              ? 'bg-[#163c6b] text-white'
+                              : 'bg-[#fff2e6] text-[#b83d0d] hover:bg-[#f26522] hover:text-white'
+                          }`}
+                          title="Listen to authentic Sanskrit pronunciation"
+                        >
+                          {loadingAudioId === phrase.id ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : playingId === phrase.id ? (
+                            <Square className="w-3.5 h-3.5 fill-current" />
+                          ) : (
+                            <Volume2 className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
                     </div>
 
                     <div className="text-xs font-bold text-slate-500 italic">
@@ -497,29 +532,96 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
               </p>
             </div>
 
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#fffaf5] border border-[#fed7ba] text-xs text-[#163c6b]">
+              <div className="flex items-start sm:items-center gap-2.5">
+                <Mic className="w-4 h-4 text-[#f26522] shrink-0 mt-0.5 sm:mt-0" />
+                <span className="font-medium leading-relaxed">
+                  <strong>Authentic Vedic Recitation Audio:</strong> Shlokas use classical Sanskrit chanting synthesis and automatically prioritize real Pandita/native recordings uploaded via <strong>Upload Recording</strong> or saved in{' '}
+                  <code className="bg-white px-1.5 py-0.5 rounded border border-[#fed7ba] text-[11px]">
+                    public/audio/sanskrit/sh1.mp3
+                  </code>
+                  .
+                </span>
+              </div>
+            </div>
+
             <div className="space-y-6">
-              {SHLOKAS_DATA.map((sh) => (
+              {SHLOKAS_DATA.map((sh) => {
+                const clipKey = `sanskrit-${sh.id}`;
+                const hasCustom = customClips.has(clipKey);
+                const isLoading = loadingAudioId === sh.id;
+                const isPlaying = playingId === sh.id;
+
+                return (
                 <div
                   key={sh.id}
                   className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-6"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[#b83d0d] bg-[#fff2e6] px-3 py-1 rounded-full border border-[#fed7ba]">
-                        {sh.source}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#b83d0d] bg-[#fff2e6] px-3 py-1 rounded-full border border-[#fed7ba]">
+                          {sh.source}
+                        </span>
+                        {hasCustom && (
+                          <span className="text-[10px] font-extrabold text-[#138808] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                            Native Chanting Loaded
+                          </span>
+                        )}
+                      </div>
                       <h4 className="text-lg font-black text-[#163c6b] mt-1">
                         {sh.title}
                       </h4>
                     </div>
 
-                    <button
-                      onClick={() => handleSpeak(sh.sanskrit, sh.transliteration, sh.id)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f26522] hover:bg-[#dc4f12] text-white font-bold text-xs transition-colors shadow-sm"
-                    >
-                      <Volume2 className="w-4 h-4" />
-                      <span>{playingId === sh.id ? 'Stop Recitation' : 'Recite Shloka'}</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {hasCustom && (
+                        <button
+                          type="button"
+                          onClick={() => void handleRemoveCustomClip(clipKey)}
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] transition-colors"
+                          title="Remove uploaded chanting audio"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Reset</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => triggerUploadForClip(clipKey)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f8f9fb] hover:bg-[#163c6b] text-[#163c6b] hover:text-white border border-slate-200 font-bold text-[11px] transition-colors"
+                        title="Upload authentic shloka audio file (MP3/WAV)"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>{hasCustom ? 'Replace Audio' : 'Upload Recording'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleSpeak(sh.sanskrit, sh.transliteration, sh.id, 'sanskrit-shloka')}
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-bold text-xs transition-colors shadow-sm ${
+                          isPlaying
+                            ? 'bg-[#163c6b] hover:bg-[#102847] text-white'
+                            : 'bg-[#f26522] hover:bg-[#dc4f12] text-white'
+                        }`}
+                      >
+                        {isLoading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Preparing Recitation...</span>
+                          </>
+                        ) : isPlaying ? (
+                          <>
+                            <Square className="w-3.5 h-3.5 fill-current" />
+                            <span>Stop Recitation</span>
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="w-4 h-4" />
+                            <span>Recite Shloka</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Sanskrit Text */}
@@ -542,7 +644,8 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

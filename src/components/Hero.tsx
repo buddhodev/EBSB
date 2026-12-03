@@ -9,7 +9,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import indianLanguagesBanner from '../assets/images/indian_languages_banner_1796107377153.jpg';
 
 interface HeroProps {
   onNavigate: (sectionId: string) => void;
@@ -79,9 +78,9 @@ const HERO_SLIDES: HeroSlide[] = [
     fit: 'contain',
   },
   {
-    src: indianLanguagesBanner,
-    alt: 'Bhasha Sangam — Linguistic diversity of India featuring classical and regional Indian scripts around the map of India',
-    caption: 'Bhasha Sangam — Celebrating the Rich Linguistic Heritage & Scripts of India',
+    src: '/assets/aistudio/image_bd1ef988.png',
+    alt: 'Kashi Tamil Sangamam 5.0 — Thirukkural Payilvom (28 November – 12 December 2026), Ministry of Education & Ek Bharat Shreshtha Bharat',
+    caption: 'Kashi Tamil Sangamam 5.0 — Thirukkural Payilvom (28 November – 12 December 2026)',
     fit: 'contain',
   },
 ];

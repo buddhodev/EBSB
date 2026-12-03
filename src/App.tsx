@@ -11,6 +11,7 @@ import { TeamContactSection } from './components/TeamContactSection';
 import { CulturalMapSection } from './components/CulturalMapSection';
 import { SanskritHub } from './components/SanskritHub';
 import { IksSection } from './components/IksSection';
+import { VijnanaKosaSection } from './components/VijnanaKosaSection';
 import { Footer } from './components/Footer';
 import { AiCulturalGuideModal } from './components/AiCulturalGuideModal';
 import { QuickActionsMenu } from './components/QuickActionsMenu';
@@ -42,6 +43,7 @@ export default function App() {
 
   const {
     user,
+    isFirebaseConfigured,
     signingIn,
     authError,
     volunteerApplications,
@@ -256,7 +258,26 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
-            <IksSection onOpenAiModal={handleOpenAiModal} />
+            <IksSection
+              onOpenAiModal={handleOpenAiModal}
+              onNavigate={(id) => {
+                setActiveSection(id);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </div>
+        )}
+
+        {activeSection === 'vijnana-kosa' && (
+          <div>
+            <PageHeaderBreadcrumb
+              pageTitle={t.breadcrumb.pageTitles['vijnana-kosa']}
+              onGoHome={() => {
+                setActiveSection('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+            <VijnanaKosaSection />
           </div>
         )}
 
@@ -450,7 +471,7 @@ export default function App() {
               </p>
             </div>
 
-            {!user ? (
+            {isFirebaseConfigured && !user ? (
               <div className="p-6 rounded-2xl bg-[#f4f6f9] border border-slate-200 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-[#163c6b]/10 text-[#163c6b] flex items-center justify-center mx-auto">
                   <LogIn className="w-6 h-6" />
@@ -493,7 +514,7 @@ export default function App() {
                 <CheckCircle2 className="w-12 h-12 text-[#138808] mx-auto" />
                 <h4 className="text-lg font-bold text-emerald-900">Application Saved!</h4>
                 <p className="text-xs text-emerald-800 font-medium">
-                  Welcome aboard, {volunteerData.name || user.displayName}! Your application is stored with the IIT Indore EBSB Nodal Desk.
+                  Welcome aboard, {volunteerData.name || user?.displayName || 'Volunteer'}! Your application has been recorded for the IIT Indore EBSB Nodal Desk.
                 </p>
                 <button
                   type="button"
@@ -508,25 +529,34 @@ export default function App() {
               </div>
             ) : (
               <div className="space-y-4">
-                {/* Signed-in Banner */}
-                <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#f4f6f9] border border-slate-200 text-xs">
-                  {user.photoURL ? (
-                    <img
-                      src={user.photoURL}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      className="w-7 h-7 rounded-full object-cover border border-[#f26522]"
-                    />
-                  ) : (
-                    <div className="w-7 h-7 rounded-full bg-[#163c6b] text-white font-bold text-[11px] flex items-center justify-center">
-                      {(user.displayName || user.email || 'U')[0].toUpperCase()}
+                {/* Signed-in / Direct Mode Banner */}
+                {user ? (
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#f4f6f9] border border-slate-200 text-xs">
+                    {user.photoURL ? (
+                      <img
+                        src={user.photoURL}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        className="w-7 h-7 rounded-full object-cover border border-[#f26522]"
+                      />
+                    ) : (
+                      <div className="w-7 h-7 rounded-full bg-[#163c6b] text-white font-bold text-[11px] flex items-center justify-center">
+                        {(user.displayName || user.email || 'U')[0].toUpperCase()}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <div className="font-bold text-[#163c6b] truncate">Applying as {user.displayName || 'Verified User'}</div>
+                      <div className="text-[11px] text-slate-500 truncate">{user.email}</div>
                     </div>
-                  )}
-                  <div className="min-w-0">
-                    <div className="font-bold text-[#163c6b] truncate">Applying as {user.displayName || 'Verified User'}</div>
-                    <div className="text-[11px] text-slate-500 truncate">{user.email}</div>
                   </div>
-                </div>
+                ) : (
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#edf3fa] border border-[#bcd2ea] text-xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#138808] shrink-0" />
+                    <div className="text-[11px] text-[#163c6b] font-semibold">
+                      Direct Application Open — Fill out your IIT Indore details below to register immediately.
+                    </div>
+                  </div>
+                )}
 
                 {/* Previously Submitted Applications */}
                 {volunteerApplications.length > 0 && (

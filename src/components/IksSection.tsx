@@ -17,6 +17,7 @@ import {
 
 interface IksSectionProps {
   onOpenAiModal?: (tab?: 'assistant' | 'quiz', initialQuery?: string) => void;
+  onNavigate?: (sectionId: string) => void;
 }
 
 type IksCategory = 'all' | 'resources' | 'texts' | 'articles';
@@ -45,6 +46,18 @@ interface ClassicalTextItem {
 }
 
 const IKS_RESOURCES: IksResourceItem[] = [
+  {
+    id: 'res-vijnana-kosa',
+    category: 'texts',
+    title: 'Bhāratīya-Vijñāna-Kośa (भारतीय-विज्ञान-कोशः) — IKS Science & Technology Texts',
+    organization: 'Integrated IKS Digital Repository • Created by Buddhodev Ghosh (vijnana-kosa.vercel.app)',
+    description:
+      'Flagship open-access repository of primary Indian Science & Technology texts spanning Gaṇita, Jyotiṣa, Āyurveda, Rasāyana, Vāstuśāstra, and Vṛkṣāyurveda with OAI-PMH 2.0, IIIF 3.0, TEI P5, and BibTeX/RIS citation standards.',
+    url: 'https://vijnana-kosa.vercel.app/',
+    linkLabel: 'Open Bhāratīya-Vijñāna-Kośa',
+    tags: ['Flagship IKS Archive', 'Gaṇita & Jyotiṣa', 'IIIF & TEI P5'],
+    featured: true,
+  },
   // Official Portals & Standard IKS Resources
   {
     id: 'res-iksindia',
@@ -380,7 +393,7 @@ const IIT_INDORE_CISKS_PILLARS = [
   },
 ];
 
-export const IksSection: React.FC<IksSectionProps> = ({ onOpenAiModal }) => {
+export const IksSection: React.FC<IksSectionProps> = ({ onOpenAiModal, onNavigate }) => {
   const [activeCategory, setActiveCategory] = useState<IksCategory>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -521,6 +534,62 @@ export const IksSection: React.FC<IksSectionProps> = ({ onOpenAiModal }) => {
                   <span>Ask AI Guide about IKS</span>
                 </button>
               )}
+            </div>
+          </div>
+        </div>
+
+        {/* Flagship Integrated Repository Spotlight: Bhāratīya-Vijñāna-Kośa */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#fffaf5] via-white to-[#f0f5fa] border-2 border-[#f26522]/45 shadow-md overflow-hidden">
+          <div className="h-1.5 w-full ebsb-tricolor-bar" />
+          <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f26522] text-white text-[10px] font-black uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3" />
+                  <span>Integrated Flagship IKS Repository</span>
+                </span>
+                <span className="text-[11px] font-bold text-[#163c6b] bg-[#edf3fa] px-2.5 py-0.5 rounded-full border border-[#bcd2ea]">
+                  Science & Technology Texts
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-black text-[#163c6b] tracking-tight">
+                  Bhāratīya-Vijñāna-Kośa{' '}
+                  <span lang="sa" className="font-serif text-[#b83d0d] font-bold text-xl sm:text-2xl">
+                    (भारतीय-विज्ञान-कोशः)
+                  </span>
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mt-1.5">
+                  Browse our integrated IKS Science & Technology digital library covering classical primary texts in{' '}
+                  <strong>Gaṇita, Jyotiṣa, Āyurveda, Rasāyana, Vāstuśāstra & Vṛkṣāyurveda</strong>—complete with scholarly metadata, OAI-PMH 2.0, IIIF 3.0, TEI P5, and direct citation exports.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate('vijnana-kosa');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#163c6b] hover:bg-[#102847] text-white text-xs font-extrabold shadow-md transition-colors"
+                >
+                  <BookOpen className="w-4 h-4 text-[#ff9933]" />
+                  <span>Open Inside Portal</span>
+                </button>
+              )}
+              <a
+                href="https://vijnana-kosa.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#fff2e6] hover:bg-[#f26522] text-[#b83d0d] hover:text-white border border-[#fed7ba] text-xs font-extrabold transition-colors"
+              >
+                <span>Open Standalone</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>

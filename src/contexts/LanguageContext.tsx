@@ -40,6 +40,7 @@ export interface SiteTranslations {
     bhashaSangam: string;
     sanskritHub: string;
     iks: string;
+    vijnanaKosa: string;
     gallery: string;
     teamContact: string;
     aiGuideBtn: string;
@@ -179,6 +180,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       bhashaSangam: 'Bhasha Sangam',
       sanskritHub: 'Sanskrit Hub',
       iks: 'IKS',
+      vijnanaKosa: 'Vijñāna-Kośa',
       gallery: 'Gallery',
       teamContact: 'Team & Contact',
       aiGuideBtn: 'AI Cultural Guide',
@@ -210,7 +212,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         "Indore (Madhya Pradesh) — India's Cleanest City under Swachh Survekshan",
         'IIT Indore EBSB Science & Educational Outreach Interaction',
         'Bhil Painting — Indigenous Tribal Art Heritage of Madhya Pradesh',
-        'Bhasha Sangam — Celebrating the Rich Linguistic Heritage & Scripts of India',
+        'Kashi Tamil Sangamam 5.0 — Thirukkural Payilvom (28 November – 12 December 2026)',
       ],
     },
     home: {
@@ -276,6 +278,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'IKS Repository',
           highlights: ['MoE & CISKS Portals', 'Classical Treatises', 'Scholarly Journals'],
         },
+        'vijnana-kosa': {
+          title: 'Bhāratīya-Vijñāna-Kośa',
+          subtitle: 'IKS Science & Technology Texts Digital Repository',
+          description:
+            'Explore primary Indian Science & Technology texts across Gaṇita, Jyotiṣa, Āyurveda, Rasāyana, Vāstuśāstra & Vṛkṣāyurveda — seamlessly integrated with OAI-PMH, IIIF & TEI P5 standards.',
+          badge: 'Flagship IKS Archive',
+          highlights: ['Primary S&T Treatises', 'Devanagari & IAST Metadata', 'Integrated Live Viewer'],
+        },
         gallery: {
           title: 'Media Gallery & Stories',
           subtitle: 'Youth Experiences & Visual Memories',
@@ -317,6 +327,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'bhasha-sangam': 'Bhasha Sangam Language Hub',
         'sanskrit-hub': 'Sanskrit Language & Heritage Hub',
         iks: 'Indian Knowledge Systems (IKS)',
+        'vijnana-kosa': 'Bhāratīya-Vijñāna-Kośa — IKS Science & Technology Texts',
         gallery: 'Media Gallery & Student Stories',
         'team-contact': 'EBSB Committee & Contact Desk',
       },
@@ -408,6 +419,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       bhashaSangam: 'भाषा संगम',
       sanskritHub: 'संस्कृत केंद्र',
       iks: 'IKS (भारतीय ज्ञान)',
+      vijnanaKosa: 'विज्ञान-कोशः',
       gallery: 'दीर्घा',
       teamContact: 'समिति एवं संपर्क',
       aiGuideBtn: 'एआई सांस्कृतिक मार्गदर्शक',
@@ -439,7 +451,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'इंदौर (मध्य प्रदेश) — स्वच्छ सर्वेक्षण के अंतर्गत भारत का सबसे स्वच्छ शहर',
         'आईआईटी इंदौर EBSB विज्ञान एवं शैक्षिक आउटरीच संवाद',
         'भील चित्रकला — मध्य प्रदेश की पारंपरिक जनजातीय कला विरासत',
-        'भाषा संगम — भारत की समृद्ध भाषाई विरासत एवं विविध लिपियों का उत्सव',
+        'काशी तमिल संगमम 5.0 — तिरुक्कुरल अभ्यास करें (28 नवंबर – 12 दिसंबर 2026)',
       ],
     },
     home: {
@@ -505,6 +517,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'IKS संसाधन केंद्र',
           highlights: ['शिक्षा मंत्रालय एवं CISKS', 'प्रमुख प्राचीन ग्रंथ', 'शोध पत्रिकाएँ एवं लेख'],
         },
+        'vijnana-kosa': {
+          title: 'भारतीय-विज्ञान-कोशः (Bhāratīya-Vijñāna-Kośa)',
+          subtitle: 'IKS आधारित विज्ञान एवं प्रौद्योगिकी ग्रंथ डिजिटल संग्रह',
+          description:
+            'गणित, ज्योतिष, आयुर्वेद, रसायन, वास्तुशास्त्र और वृक्षायुर्वेद के प्रामाणिक भारतीय विज्ञान एवं प्रौद्योगिकी ग्रंथों का एकीकृत डिजिटल कोष।',
+          badge: 'प्रमुख IKS विज्ञान कोष',
+          highlights: ['गणित, ज्योतिष एवं आयुर्वेद', 'देवनागरी व IAST मेटाडेटा', 'एकीकृत लाइव पोर्टल'],
+        },
         gallery: {
           title: 'मीडिया दीर्घा एवं अनुभव',
           subtitle: 'युवा अनुभव एवं सांस्कृतिक स्मृतियाँ',
@@ -546,6 +566,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'bhasha-sangam': 'भाषा संगम भाषा केंद्र',
         'sanskrit-hub': 'संस्कृत भाषा एवं विरासत केंद्र',
         iks: 'भारतीय ज्ञान परंपरा (IKS)',
+        'vijnana-kosa': 'भारतीय-विज्ञान-कोशः (Bhāratīya-Vijñāna-Kośa)',
         gallery: 'मीडिया दीर्घा एवं छात्र अनुभव',
         'team-contact': 'EBSB समिति एवं संपर्क डेस्क',
       },
@@ -637,6 +658,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       bhashaSangam: 'ভাষা সঙ্গম',
       sanskritHub: 'সংস্কৃত হব',
       iks: 'IKS',
+      vijnanaKosa: 'Vijñāna-Kośa',
       gallery: 'গ্যালরি',
       teamContact: 'কমিটি অমসুং পাউ ফাওনবা',
       aiGuideBtn: 'এআই কলচরেল গাইদ',
@@ -668,7 +690,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'ইন্দোর (মধ্য প্রদেশ) — স্বচ্ছ সর্বেক্ষণগী মখাদা ভারতকী খ্বাইদগী লুবা শহর',
         'আইআইটি ইন্দোর EBSB সাইন্স অমসুং মহৈ-মশিংগী আউতরিচ থৌরম',
         'ভীল পেন্তিং — মধ্য প্রদেশকী ত্রাইবেল আর্ট হেরিতেজ',
-        'ভাষা সঙ্গম — ভারতকী তোঙান-তোঙানবা লোন অমসুং ময়েকশিংগী চাউথোকচনিঙাই ওইবা হেরিতেজ',
+        'কাশী তামিল সঙ্গমম ৫.০ — তিরুক্কুরল পয়িলভোম (২৮ নবেম্বর – ১২ দিসেম্বর ২০২৬)',
       ],
     },
     home: {
@@ -734,6 +756,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'IKS রিসোর্স',
           highlights: ['MoE অমসুং CISKS পোর্তেল', 'অরিবা লাইরিকশিং', 'স্কোলারলি জর্নেলশিং'],
         },
+        'vijnana-kosa': {
+          title: 'Bhāratīya-Vijñāna-Kośa',
+          subtitle: 'IKS সাইন্স অমসুং তেক্নোলোজি লাইরিক্কী দিজিতেল আর্কাইব',
+          description:
+            'গণিত, জ্যোতিষ, আয়ুর্বেদ, রসায়ন, বাস্তুশাস্ত্র অমসুং বৃক্ষায়ুর্বেদকী IKS সাইন্স অমসুং তেক্নোলোজি লাইরিকশিং পোর্তেল অসিদা হকথেংননা য়েংবিয়ু।',
+          badge: 'IKS সাইন্স আর্কাইব',
+          highlights: ['অরিবা সাইন্স লাইরিকশিং', 'IAST অমসুং দেৱনাগরি', 'লাইভ ইন্তিগ্রেতেদ ভিউয়র'],
+        },
         gallery: {
           title: 'মিদিয়া গ্যালরি অমসুং ৱারীশিং',
           subtitle: 'মহৈরোয়শিংগী নিংশিংবা অমসুং ফোতোশিং',
@@ -775,6 +805,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'bhasha-sangam': 'ভাষা সঙ্গম লোন হব',
         'sanskrit-hub': 'সংস্কৃত লোন অমসুং হেরিতেজ হব',
         iks: 'ইন্দিয়ন নোলেজ সিস্তেমস (IKS)',
+        'vijnana-kosa': 'Bhāratīya-Vijñāna-Kośa — IKS সাইন্স অমসুং তেক্নোলোজি',
         gallery: 'মিদিয়া গ্যালরি অমসুং মহৈরোয়গী ৱারী',
         'team-contact': 'EBSB কমিটি অমসুং পাউ ফাওনবা দেস্ক',
       },
@@ -866,6 +897,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
       bhashaSangam: 'भाषासङ्गमः',
       sanskritHub: 'संस्कृतकेन्द्रम्',
       iks: 'भारतीयज्ञानम् (IKS)',
+      vijnanaKosa: 'विज्ञान-कोशः',
       gallery: 'चित्रवीथी',
       teamContact: 'समितिः एवं सम्पर्कः',
       aiGuideBtn: 'एआई सांस्कृतिकमार्गदर्शकः',
@@ -897,7 +929,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'इन्दौरनगरम् (मध्यप्रदेशः) — स्वच्छसर्वेक्षणे भारतस्य स्वच्छतमं नगरम्',
         'आईआईटी इन्दौर EBSB विज्ञानशैक्षिकप्रसारसंवादः',
         'भीलचित्रकला — मध्यप्रदेशस्य पारम्परिकजनजातीयकलाविरासतः',
-        'भाषासङ्गमः — भारतस्य समृद्धभाषावैविध्यस्य विविधलिपीनां च उत्सवः',
+        'काशीतमिलसङ्गमम् ५.० — तिरुक्कुरल् अभ्यासं कुरुत (२८ नवम्बर – १२ दिसम्बर २०२६)',
       ],
     },
     home: {
@@ -963,6 +995,14 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
           badge: 'IKS संसाधनकेन्द्रम्',
           highlights: ['शिक्षामन्त्रालयः CISKS च', 'प्रमुखप्राचीनग्रन्थाः', 'शोधपत्रिकाः लेखाश्च'],
         },
+        'vijnana-kosa': {
+          title: 'भारतीय-विज्ञान-कोशः (Bhāratīya-Vijñāna-Kośa)',
+          subtitle: 'IKS-आधारितविज्ञानप्रौद्योगिकीग्रन्थानां डिजिटलकोशः',
+          description:
+            'गणित-ज्योतिष-आयुर्वेद-रसायन-वास्तुशास्त्र-वृक्षायुर्वेदग्रन्थानां प्रामाणिकः डिजिटल-सङ्ग्रहः अस्मिन् पोर्टले प्रत्यक्षतया एकीकृतः।',
+          badge: 'प्रमुखः IKS विज्ञानकोशः',
+          highlights: ['प्राचीनविज्ञानग्रन्थाः', 'देवनागरी एवं IAST', 'एकीकृतं सजीवदर्शनम्'],
+        },
         gallery: {
           title: 'चित्रवीथी अनुभवाश्च',
           subtitle: 'युवानुभवाः सांस्कृतिकस्मृतयश्च',
@@ -1004,6 +1044,7 @@ const TRANSLATIONS: Record<SiteLanguage, SiteTranslations> = {
         'bhasha-sangam': 'भाषासङ्गमभाषाकेन्द्रम्',
         'sanskrit-hub': 'संस्कृतभाषा एवं विरासतकेंद्रम्',
         iks: 'भारतीयज्ञानपरम्परा (IKS)',
+        'vijnana-kosa': 'भारतीय-विज्ञान-कोशः (Bhāratīya-Vijñāna-Kośa)',
         gallery: 'चित्रवीथी छात्रानुभवाश्च',
         'team-contact': 'EBSB समितिः सम्पर्कपटलं च',
       },

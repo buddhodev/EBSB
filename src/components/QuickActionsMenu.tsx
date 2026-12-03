@@ -52,6 +52,7 @@ export const QuickActionsMenu: React.FC<QuickActionsMenuProps> = ({
   const { t } = useLanguage();
   const {
     user,
+    isFirebaseConfigured,
     authReady,
     signingIn,
     authError,
@@ -190,6 +191,30 @@ export const QuickActionsMenu: React.FC<QuickActionsMenuProps> = ({
                     </div>
                   </div>
                 </>
+              ) : !isFirebaseConfigured ? (
+                <div className="space-y-2.5">
+                  <div className="flex items-start gap-2">
+                    <div className="w-7 h-7 rounded-lg bg-[#138808]/12 text-[#138808] flex items-center justify-center shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <div className="text-[11px] text-slate-600 leading-snug">
+                      <span className="font-bold text-[#163c6b] block">Instant Access Mode</span>
+                      Take quizzes, ask the AI Cultural Guide, and submit Volunteer Applications right away.
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/80 text-[11px]">
+                    <div className="bg-white rounded-lg px-2.5 py-1.5 border border-slate-200 flex items-center justify-between">
+                      <span className="text-slate-600 font-medium">{t.quickActions.quizzesLabel}</span>
+                      <span className="font-extrabold text-[#138808]">{quizAttempts.length}</span>
+                    </div>
+                    <div className="bg-white rounded-lg px-2.5 py-1.5 border border-slate-200 flex items-center justify-between">
+                      <span className="text-slate-600 font-medium">{t.quickActions.volunteerLabel}</span>
+                      <span className={`font-extrabold ${hasApplied ? 'text-[#138808]' : 'text-slate-500'}`}>
+                        {hasApplied ? t.quickActions.submittedStatus : t.quickActions.openStatus}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               ) : (
                 <div className="space-y-2.5">
                   <div className="flex items-start gap-2">
@@ -259,7 +284,7 @@ export const QuickActionsMenu: React.FC<QuickActionsMenuProps> = ({
                     <span className="text-xs font-extrabold text-[#163c6b] group-hover:text-[#138808] transition-colors">
                       {t.quickActions.bhashaQuizTitle}
                     </span>
-                    {user && quizAttempts.length > 0 && (
+                    {(user || !isFirebaseConfigured) && quizAttempts.length > 0 && (
                       <span className="text-[10px] font-bold text-[#138808] bg-[#e8f5e9] px-1.5 py-0.5 rounded">
                         {quizAttempts.length} {t.quickActions.savedSuffix}
                       </span>

@@ -15,6 +15,8 @@ import {
   Shield,
   CheckCircle2,
   Library,
+  FlaskConical,
+  ExternalLink,
 } from 'lucide-react';
 
 interface HomePageDashboardProps {
@@ -38,6 +40,7 @@ export const HomePageDashboard: React.FC<HomePageDashboardProps> = ({
     { id: 'bhasha-sangam', icon: Languages, color: 'from-[#1e4d87] to-[#102847]' },
     { id: 'sanskrit-hub', icon: BookOpen, color: 'from-[#f26522] to-[#b83d0d]' },
     { id: 'iks', icon: Library, color: 'from-[#163c6b] to-[#f26522]' },
+    { id: 'vijnana-kosa', icon: FlaskConical, color: 'from-[#b83d0d] to-[#163c6b]' },
     { id: 'gallery', icon: Globe, color: 'from-[#163c6b] to-[#138808]' },
     { id: 'team-contact', icon: Users, color: 'from-[#f26522] to-[#163c6b]' },
   ];
@@ -59,6 +62,62 @@ export const HomePageDashboard: React.FC<HomePageDashboardProps> = ({
           <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
             {t.home.directorySubtitle}
           </p>
+        </div>
+
+        {/* Flagship Integrated Spotlight: Bhāratīya-Vijñāna-Kośa */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#102847] via-[#163c6b] to-[#1e4d87] text-white shadow-xl overflow-hidden border border-[#163c6b]">
+          <div className="h-1.5 w-full ebsb-tricolor-bar" />
+          <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative">
+            <div className="space-y-3 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f26522] text-white text-[10px] font-black uppercase tracking-wider shadow-xs">
+                  <FlaskConical className="w-3.5 h-3.5" />
+                  <span>Integrated IKS Science & Technology Repository</span>
+                </span>
+                <span className="text-[11px] font-bold text-orange-200 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/20">
+                  OAI-PMH • IIIF • TEI P5
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  Bhāratīya-Vijñāna-Kośa{' '}
+                  <span lang="sa" className="font-serif text-[#ff9933] font-bold text-xl sm:text-2xl">
+                    (भारतीय-विज्ञान-कोशः)
+                  </span>
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed mt-1.5">
+                  Explore canonical Indian Knowledge Systems (IKS) treatises in{' '}
+                  <strong className="text-white">Gaṇita, Jyotiṣa, Āyurveda, Rasāyana, Vāstuśāstra & Vṛkṣāyurveda</strong>{' '}
+                  — embedded natively right inside the IIT Indore EBSB Portal.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate('vijnana-kosa');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-6 py-3.5 rounded-full bg-[#f26522] hover:bg-[#dc4f12] text-white font-black text-xs shadow-lg transition-colors inline-flex items-center gap-2"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Explore Bhāratīya-Vijñāna-Kośa</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href="https://vijnana-kosa.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-3.5 rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/25 font-bold text-xs transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>Open Standalone</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Feature Cards Grid */}

@@ -59,6 +59,7 @@ export interface QuizAttemptRecord extends QuizAttemptInput {
 
 interface AuthContextValue {
   user: User | null;
+  isFirebaseConfigured: boolean;
   authReady: boolean;
   userProfileReady: boolean;
   signingIn: boolean;
@@ -80,6 +81,28 @@ const ALLOWED_CELLS: PreferredCellOption[] = [
   'Cultural Stage & Events',
   'Media & Graphic Design',
 ];
+
+const LOCAL_VOLUNTEERS_KEY = 'iiti_ebsb_local_volunteers_v1';
+const LOCAL_QUIZZES_KEY = 'iiti_ebsb_local_quizzes_v1';
+
+function readLocalList<T>(key: string): T[] {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalList<T>(key: string, items: T[]): void {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -144,6 +167,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(null);
       setAuthReady(true);
       setUserProfileReady(false);
+      setVolunteerApplications(readLocalList<VolunteerApplicationRecord>(LOCAL_VOLUNTEERS_KEY));
+      setQuizAttempts(readLocalList<QuizAttemptRecord>(LOCAL_QUIZZES_KEY));
       return;
     }
 
@@ -241,7 +266,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signInWithGoogle = useCallback(async (): Promise<User | null> => {
     if (!isFirebaseConfigured || !auth || !googleProvider) {
       setAuthError(
-        'Google Sign-In is not configured on this deployment yet. Add the VITE_FIREBASE_* environment variables in Vercel Project Settings and redeploy.'
+        'Cloud sign-in is optional on this deployment — you can use the Quiz, Cultural Guide, and Volunteer Application right away.'
       );
       return null;
     }
@@ -282,20 +307,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const submitVolunteerApplication = useCallback(
     async (input: VolunteerApplicationInput) => {
-      if (!isFirebaseConfigured || !auth || !db) {
-        throw new Error(
-          'Volunteer database is not configured on this deployment yet. Add VITE_FIREBASE_* environment variables in Vercel Project Settings.'
-        );
-      }
-      const currentUser = auth.currentUser;
-      if (!currentUser) {
-        throw new Error('Please sign in with Google before submitting your volunteer application.');
-      }
-
-      if (profileSyncedUidRef.current !== currentUser.uid) {
-        await ensureUserProfile(currentUser);
-      }
-
       const name = input.name.trim().slice(0, 100);
       const email = input.email.trim().slice(0, 254);
       const rollNo = input.rollNo.trim().slice(0, 40);
@@ -315,6 +326,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       if (department.length < 2) {
         throw new Error('Please enter your academic department.');
+      }
+
+      if (!isFirebaseConfigured || !auth || !db) {
+        const localRecord: VolunteerApplicationRecord = {
+          id: `local-vol-${Date.now()}`,
+          userId: 'local-guest',
+          name,
+          email,
+          rollNo,
+          department,
+          preferredCell,
+          status: 'submitted',
+          createdAt: null,
+          updatedAt: null,
+        };
+        setVolunteerApplications((prev) => {
+          const next = [localRecord, ...prev].slice(0, 20);
+          writeLocalList(LOCAL_VOLUNTEERS_KEY, next);
+          return next;
+        });
+        return;
+      }
+
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        throw new Error('Please sign in with Google before submitting your volunteer application.');
+      }
+
+      if (profileSyncedUidRef.current !== currentUser.uid) {
+        await ensureUserProfile(currentUser);
       }
 
       try {
@@ -338,9 +379,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const recordQuizAttempt = useCallback(
     async (input: QuizAttemptInput) => {
+      const topic = input.topic.trim().slice(0, 120);
+      const difficulty =
+        input.difficulty === 'Easy' || input.difficulty === 'Medium' || input.difficulty === 'Hard'
+          ? input.difficulty
+          : 'Medium';
+      const totalQuestions = Math.max(1, Math.min(20, Math.round(input.totalQuestions)));
+      const score = Math.max(0, Math.min(totalQuestions, Math.round(input.score)));
+      const cleanTopic = topic.length >= 2 ? topic : 'EBSB National Integration Quiz';
+
       if (!isFirebaseConfigured || !auth || !db) {
+        const localAttempt: QuizAttemptRecord = {
+          id: `local-quiz-${Date.now()}`,
+          userId: 'local-guest',
+          topic: cleanTopic,
+          difficulty,
+          score,
+          totalQuestions,
+          createdAt: null,
+        };
+        setQuizAttempts((prev) => {
+          const next = [localAttempt, ...prev].slice(0, 30);
+          writeLocalList(LOCAL_QUIZZES_KEY, next);
+          return next;
+        });
         return;
       }
+
       const currentUser = auth.currentUser;
       if (!currentUser) {
         throw new Error('Please sign in with Google to save your quiz score.');
@@ -350,18 +415,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await ensureUserProfile(currentUser);
       }
 
-      const topic = input.topic.trim().slice(0, 120);
-      const difficulty =
-        input.difficulty === 'Easy' || input.difficulty === 'Medium' || input.difficulty === 'Hard'
-          ? input.difficulty
-          : 'Medium';
-      const totalQuestions = Math.max(1, Math.min(20, Math.round(input.totalQuestions)));
-      const score = Math.max(0, Math.min(totalQuestions, Math.round(input.score)));
-
       try {
         await addDoc(collection(db, 'quizAttempts'), {
           userId: currentUser.uid,
-          topic: topic.length >= 2 ? topic : 'EBSB National Integration Quiz',
+          topic: cleanTopic,
           difficulty,
           score,
           totalQuestions,
@@ -378,6 +435,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider
       value={{
         user,
+        isFirebaseConfigured,
         authReady,
         userProfileReady,
         signingIn,
