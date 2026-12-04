@@ -607,7 +607,7 @@ export const SanskritHub: React.FC<SanskritHubProps> = ({ onOpenAiModal }) => {
                         {isLoading ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Preparing Recitation...</span>
+                            <span>Wait...</span>
                           </>
                         ) : isPlaying ? (
                           <>

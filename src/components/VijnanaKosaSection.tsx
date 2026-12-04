@@ -241,7 +241,7 @@ export const VijnanaKosaSection: React.FC<VijnanaKosaSectionProps> = ({
                 <Loader2 className="w-8 h-8 text-[#f26522] animate-spin" />
                 <div className="space-y-1">
                   <p className="text-sm font-black text-[#163c6b]">
-                    Loading Bhāratīya-Vijñāna-Kośa...
+                    Wait...
                   </p>
                   <p className="text-xs text-slate-600 font-medium">
                     Connecting to the IKS Science & Technology Primary Text Repository

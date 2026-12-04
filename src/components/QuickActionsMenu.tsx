@@ -140,7 +140,7 @@ export const QuickActionsMenu: React.FC<QuickActionsMenuProps> = ({
               {!authReady ? (
                 <div className="flex items-center gap-2 text-xs text-slate-500 py-1">
                   <Loader2 className="w-4 h-4 animate-spin text-[#163c6b]" />
-                  <span>Checking sign-in session...</span>
+                  <span>Wait...</span>
                 </div>
               ) : user ? (
                 <>

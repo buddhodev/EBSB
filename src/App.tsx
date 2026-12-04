@@ -678,7 +678,7 @@ export default function App() {
                     {submittingVolunteer ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Submitting Application...</span>
+                        <span>Wait...</span>
                       </>
                     ) : (
                       <span>Submit Volunteer Application</span>

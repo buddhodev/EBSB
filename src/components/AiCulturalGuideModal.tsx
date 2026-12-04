@@ -311,7 +311,7 @@ export const AiCulturalGuideModal: React.FC<AiCulturalGuideModalProps> = ({
                 {asking && (
                   <div className="flex items-center gap-2 text-xs text-orange-300 animate-pulse pt-2">
                     <div className="w-2 h-2 rounded-full bg-[#ff9933] animate-ping" />
-                    <span>AI Cultural Guide is thinking...</span>
+                    <span>Wait...</span>
                   </div>
                 )}
               </div>
@@ -421,7 +421,7 @@ export const AiCulturalGuideModal: React.FC<AiCulturalGuideModalProps> = ({
                     {generatingQuiz ? (
                       <>
                         <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        <span>Generating AI Questions...</span>
+                        <span>Wait...</span>
                       </>
                     ) : (
                       <>
@@ -563,7 +563,7 @@ export const AiCulturalGuideModal: React.FC<AiCulturalGuideModalProps> = ({
                         {savingQuiz ? (
                           <div className="inline-flex items-center gap-1.5 text-xs text-orange-200 font-semibold">
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            <span>Saving score...</span>
+                            <span>Wait...</span>
                           </div>
                         ) : quizSaved ? (
                           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 text-emerald-200 text-xs font-bold border border-emerald-300/30">
