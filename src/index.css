@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Multilingual Typography: English (Plus Jakarta Sans) + Devanagari (Noto) + Bengali/Manipuri (Noto) */
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Noto Serif Devanagari", "Noto Serif Bengali", Georgia, Cambria, serif;
-  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
-  --font-bengali: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+  /* Aesthetic Tiro Series Typography: Tiro Devanagari Sanskrit + Tiro Devanagari Hindi + Tiro Bangla (with full Latin & IAST diacritic support) */
+  --font-sans: "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", "Tiro Bangla", Georgia, Cambria, serif;
+  --font-serif: "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", "Tiro Bangla", Georgia, Cambria, serif;
+  --font-devanagari: "Tiro Devanagari Hindi", "Tiro Devanagari Sanskrit", serif;
+  --font-sanskrit: "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", serif;
+  --font-bengali: "Tiro Bangla", "Tiro Devanagari Sanskrit", serif;
+  --font-ui: "Plus Jakarta Sans", "Tiro Devanagari Hindi", "Tiro Bangla", ui-sans-serif, system-ui, sans-serif;
 
   /* Official ekbharat.gov.in Theme Palette:
      Primary Vibrant EBSB Saffron (#F26522), Ashoka Government Navy (#163C6B), National India Green (#138808) */
@@ -125,8 +127,38 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1;
     background-color: #ffffff;
     color: #1f2937;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  /* Language-specific Tiro font specialization */
+  :lang(sa) {
+    font-family: var(--font-sanskrit);
+  }
+
+  :lang(hi) {
+    font-family: var(--font-devanagari);
+  }
+
+  :lang(mni),
+  :lang(bn) {
+    font-family: var(--font-bengali);
+  }
+
+  /* Keep compact form inputs & micro-navigation controls crisp */
+  input,
+  select,
+  textarea {
+    font-family: var(--font-ui);
   }
 }
 
